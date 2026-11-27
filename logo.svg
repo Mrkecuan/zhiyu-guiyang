@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="知遇">
+  <rect width="96" height="96" rx="26" fill="#2F5D50"/>
+  <circle cx="38" cy="48" r="20" fill="none" stroke="#FBF7F2" stroke-width="7"/>
+  <circle cx="58" cy="48" r="20" fill="#E8875B" fill-opacity="0.92"/>
+  <path d="M48 30.7a20 20 0 0 1 0 34.6a20 20 0 0 1 0-34.6z" fill="#FBF7F2"/>
+</svg>

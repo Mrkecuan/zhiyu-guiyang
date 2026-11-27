@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知遇 · 在贵阳，认识真实的人</title>
+<meta name="description" content="知遇是贵阳的可信同城局：身份证实名刷脸，不存身份证；AI 帮你找到同频的 6 个人，周末一起吃顿酸汤鱼。">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --green:#2F5D50;--green-d:#16302A;--night:#0C1A17;--green-l:#E4EDE9;
+  --orange:#E8875B;--peach:#FFB68F;--pink:#F7A8B8;--orange-l:#FBE7DC;
+  --cream:#FBF7F2;--sand:#F3EADF;--ink:#262524;--mute:#6F6A64;--line:#E7DED3;
+  --serif:"Songti SC","Noto Serif SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--green);background:var(--green-l);padding:5px 14px;border-radius:99px;letter-spacing:.5px}
+.tag.glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 0 rgba(255,182,143,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,182,143,0)}100%{box-shadow:0 0 0 0 rgba(255,182,143,0)}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--orange),#F2A074 50%,var(--pink));background-size:200% 100%;color:#fff;font-weight:600;padding:15px 30px;border-radius:99px;font-size:16px;border:0;cursor:pointer;transition:.35s;box-shadow:0 12px 30px -10px rgba(232,135,91,.7);overflow:hidden}
+.btn:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.ghost::after{display:none}
+section{padding:96px 0;position:relative}
+h2{font-family:var(--serif);font-size:40px;line-height:1.28;margin:16px 0 12px;font-weight:800;letter-spacing:.5px}
+.grad{background:linear-gradient(100deg,var(--orange),var(--pink) 45%,var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:flow 6s linear infinite alternate}
+@keyframes flow{to{background-position:100% 0}}
+.lead{color:var(--mute);font-size:16.5px;max-width:580px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:.3s;color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav.scrolled{background:rgba(251,247,242,.86);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:2px}
+.brand img{width:36px;height:36px;border-radius:11px}
+.brand small{font-family:var(--sans);font-size:11px;opacity:.7;letter-spacing:1.5px;font-weight:500}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px;opacity:.9}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--orange);transition:.3s}
+nav ul a:hover::after{width:100%}
+nav .btn{padding:9px 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,940px);color:#fff;display:flex;align-items:center;overflow:hidden;background:var(--night);padding:110px 0 120px}
+.hero .bg{position:absolute;inset:-4%;background:url(img/jiaxiu1.jpg) center 60%/cover;animation:ken 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes ken{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,20,17,.93) 0%,rgba(8,20,17,.72) 42%,rgba(8,20,17,.28) 100%),linear-gradient(0deg,var(--night) 0%,transparent 26%)}
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;mix-blend-mode:screen;animation:drift 16s ease-in-out infinite alternate}
+.aurora.a{width:520px;height:520px;background:var(--orange);left:-140px;top:8%}
+.aurora.b{width:460px;height:460px;background:#3FA58B;right:6%;bottom:-160px;animation-delay:-6s}
+.aurora.c{width:340px;height:340px;background:var(--pink);right:30%;top:-120px;animation-delay:-10s;opacity:.35}
+@keyframes drift{to{transform:translate3d(70px,-50px,0) scale(1.18)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%}
+.hero h1{font-family:var(--serif);font-size:74px;line-height:1.16;font-weight:800;margin:22px 0 20px;letter-spacing:2px;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero p.sub{font-size:18.5px;opacity:.86;max-width:500px}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:46px}
+.stats b{font-family:var(--serif);font-size:38px;display:block;line-height:1.1}
+.stats>div>span{font-size:13px;opacity:.7}
+.scrollhint{position:absolute;left:50%;bottom:26px;width:24px;height:40px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;transform:translateX(-50%)}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#fff;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* hero stack of note cards */
+.stack{position:relative;height:560px;perspective:1400px}
+.note{position:absolute;width:250px;border-radius:22px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 70px -20px rgba(0,0,0,.6);transition:transform .25s ease-out;will-change:transform}
+.note .pic{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.note .pic svg,.note .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.note .pic img{opacity:0;transition:.4s}.note .pic img.ok{opacity:1}
+.note .cap{padding:11px 13px 13px}
+.note .cap h5{font-size:14px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mute)}
+.note .meta i{font-style:normal;display:flex;align-items:center;gap:5px}
+.av{width:18px;height:18px;border-radius:50%;display:inline-block}
+.badge{position:absolute;left:10px;top:10px;z-index:2;font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);color:var(--green);font-weight:600}
+.heart{color:#F0627E}
+.stack .n1{left:4%;top:40px;--r:-7deg;animation:float 7s ease-in-out infinite}
+.stack .n2{left:36%;top:0;--r:3deg;z-index:2;animation:float 8s ease-in-out -2s infinite}
+.stack .n3{left:58%;top:200px;--r:8deg;animation:float 9s ease-in-out -4s infinite}
+.stack .n4{left:14%;top:290px;--r:-3deg;z-index:3;width:210px;animation:float 7.5s ease-in-out -1s infinite}
+@keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-16px)}}
+.chip{position:absolute;z-index:5;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);color:#fff;border-radius:16px;padding:10px 14px;font-size:13px;display:flex;gap:8px;align-items:center;animation:float 6s ease-in-out infinite;--r:0deg;white-space:nowrap}
+.chip b{font-size:15px}
+.chip.c1{right:0;top:60px}.chip.c2{left:-10px;bottom:70px;animation-delay:-3s}
+
+/* live photo + sticker + wall */
+.note .pic img.ok{animation:live 9s ease-in-out infinite alternate}
+.note:nth-child(even) .pic img.ok{animation-direction:alternate-reverse;animation-duration:11s}
+@keyframes live{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-3%,0)}}
+.livetag{position:absolute;right:10px;top:10px;z-index:2;font-size:10px;letter-spacing:1px;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:3px 8px 3px 7px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.livetag::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF5C7A;animation:pulse 1.6s infinite}
+.sticker{position:absolute;right:-18px;bottom:6px;width:132px;height:132px;z-index:6;animation:spin 16s linear infinite}
+.sticker text{font:700 13.5px var(--sans);letter-spacing:3.2px;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stickwrap{position:absolute;right:-40px;bottom:-34px;width:132px;height:132px;z-index:6;display:grid;place-items:center}
+.stickwrap .core{position:absolute;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--pink));display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:22px;color:#fff;box-shadow:0 10px 30px -8px rgba(232,135,91,.9)}
+.stickwrap .sticker{position:static}
+.wall{background:var(--night);padding:70px 0 84px;overflow:hidden;position:relative;color:#fff}
+.wall .big{font-family:var(--serif);font-weight:800;font-size:min(13vw,170px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);position:absolute;top:18px;left:0;animation:scroll 40s linear infinite;pointer-events:none}
+.wall .head{position:relative;text-align:center;margin-bottom:38px}
+.wall .head h2{color:#fff}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tags span{font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);transition:.3s;cursor:default}
+.tags span:hover{background:linear-gradient(90deg,var(--orange),var(--pink));border-color:transparent;transform:translateY(-3px) rotate(-2deg)}
+.row{display:flex;gap:16px;width:max-content;animation:scroll 46s linear infinite;margin-bottom:16px;position:relative}
+.row.rev{animation-direction:reverse;animation-duration:54s}
+.wall:hover .row{animation-play-state:paused}
+.ph{position:relative;width:230px;height:306px;border-radius:22px;overflow:hidden;flex:none;background:#1b2b27;transition:.4s}
+.row.rev .ph{width:300px;height:220px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.ph:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 30px 60px -20px rgba(232,135,91,.6)}
+.ph:hover img{transform:scale(1.12)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 45%)}
+.ph b{position:absolute;left:14px;bottom:12px;z-index:2;font-size:13.5px;font-weight:600}
+.ph i{position:absolute;right:12px;top:12px;z-index:2;font-style:normal;font-size:11px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:3px 9px;border-radius:99px}
+.pl.pho{border:0}
+.pl.pho::before{content:"";position:absolute;inset:0;background:var(--im) center/cover;transition:transform 1.2s}
+.pl.pho::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,17,.95) 8%,rgba(8,20,17,.35) 60%,rgba(8,20,17,.1))}
+.pl.pho:hover::before{transform:scale(1.1)}
+.pl.pho>*{z-index:2}
+
+/* marquee */
+.marq{background:var(--night);color:#fff;padding:18px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
+.marq div{display:flex;gap:44px;width:max-content;animation:scroll 34s linear infinite;font-family:var(--serif);font-size:20px;letter-spacing:2px;white-space:nowrap}
+.marq span{display:flex;align-items:center;gap:44px;opacity:.85}
+.marq span::after{content:"✦";color:var(--orange);font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.step{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 26px;position:relative;overflow:hidden;transition:.35s}
+.step::before{content:"";position:absolute;inset:auto -40px -60px auto;width:160px;height:160px;border-radius:50%;background:var(--orange-l);transition:.5s}
+.step:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(47,93,80,.45)}
+.step:hover::before{transform:scale(1.7)}
+.step>*{position:relative}
+.step .n{font-family:var(--serif);font-size:54px;line-height:1;font-weight:800}
+.step h3{font-size:20px;margin:14px 0 6px}
+.step p{color:var(--mute);font-size:15px}
+.step .time{position:absolute;top:30px;right:26px;font-size:12px;color:var(--green);background:var(--green-l);padding:2px 10px;border-radius:99px}
+
+/* feed */
+.feedsec{background:linear-gradient(180deg,var(--sand),var(--cream))}
+.feed{columns:4;column-gap:18px;margin-top:44px}
+.feed .note{position:relative;width:100%;break-inside:avoid;margin-bottom:18px;box-shadow:0 14px 34px -22px rgba(0,0,0,.35);border:1px solid var(--line)}
+.feed .note:hover .pic svg,.feed .note:hover .pic img{transform:scale(1.06)}
+.feed .pic svg,.feed .pic img{transition:transform .8s}
+.feed .tall .pic{aspect-ratio:3/4.4}
+.feed .sq .pic{aspect-ratio:1/1}
+.disclaimer{margin-top:14px;font-size:12.5px;color:var(--mute);text-align:center}
+
+/* guiyang */
+.gy{background:var(--night);color:#fff;overflow:hidden}
+.gy .photo{position:absolute;inset:0;background:url(img/jiaxiu2.jpg) center/cover fixed;opacity:.5}
+.gy .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--night) 0%,rgba(12,26,23,.55) 40%,var(--night) 100%)}
+.gy .wrap{position:relative}
+.gy .lead{color:rgba(255,255,255,.75)}
+.places{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-auto-rows:230px;gap:16px;margin-top:44px}
+.pl{position:relative;border-radius:24px;padding:22px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:flex-end;transition:.35s}
+.pl:hover{transform:translateY(-5px);background:rgba(255,255,255,.14);border-color:rgba(255,182,143,.6)}
+.pl.big{grid-row:span 2;background:url(img/jiaxiu3.jpg) center/cover;border:0}
+.pl.big::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,17,.92),transparent 60%)}
+.pl>*{position:relative}
+.pl .em{font-size:34px;position:absolute;top:18px;right:20px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-6deg)}}
+.pl h4{font-family:var(--serif);font-size:22px}
+.pl p{font-size:13.5px;opacity:.75}
+.pl .k{font-size:12px;color:var(--peach);margin-bottom:4px;letter-spacing:1px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 18px;transition:.3s}
+.tc:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--orange);box-shadow:0 22px 44px -28px rgba(232,135,91,.8)}
+.tc .ic{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--green-l),var(--orange-l));display:grid;place-items:center;margin-bottom:14px;font-size:22px}
+.tc h4{font-size:16.5px;margin-bottom:6px}
+.tc p{font-size:13.5px;color:var(--mute);line-height:1.65}
+.privacy{margin-top:26px;background:linear-gradient(120deg,var(--green-d),var(--green) 60%,#3F7868);color:#fff;border-radius:26px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+.privacy::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--orange);opacity:.25;right:-80px;top:-140px;filter:blur(20px)}
+.privacy>*{position:relative}
+.privacy b{font-family:var(--serif);font-size:25px}
+.privacy p{opacity:.85;font-size:14px;max-width:620px}
+
+/* price */
+.bg-sand{background:var(--sand)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 26px;transition:.3s;position:relative}
+.pc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(0,0,0,.4)}
+.pc.hl{background:linear-gradient(160deg,var(--green-d),var(--green));color:#fff;border:0}
+.pc.hl::before{content:"新人首局";position:absolute;top:-12px;left:26px;background:linear-gradient(90deg,var(--orange),var(--pink));color:#fff;font-size:12px;padding:3px 14px;border-radius:99px}
+.pc .p{font-family:var(--serif);font-size:56px;font-weight:800;color:var(--green);line-height:1.1;margin:10px 0}
+.pc.hl .p{color:var(--peach)}
+.pc .p .yen{font-family:var(--sans);font-size:26px;margin-right:2px;vertical-align:10px}
+.pc .p small{font-size:16px;color:var(--mute);font-family:var(--sans);font-weight:400}
+.pc.hl .p small,.pc.hl li{color:rgba(255,255,255,.8)}
+.pc ul{list-style:none;margin-top:12px;font-size:14.5px;color:var(--mute)}
+.pc li{padding:5px 0 5px 24px;position:relative}
+.pc li::before{content:"✓";position:absolute;left:2px;color:var(--orange);font-weight:700}
+.refund{margin-top:20px;font-size:13.5px;color:var(--mute);text-align:center}
+
+/* safety */
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.sbox{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px}
+.sbox h3{font-size:20px;margin-bottom:12px}
+.sbox ul{list-style:none}
+.sbox li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;color:var(--mute)}
+.sbox li:last-child{border:0}
+.sbox.red{background:#FFF6F1;border-color:#F3D3C2}
+.sbox.red li{color:#8A4A2E}
+
+/* faq */
+.faq{max-width:780px;margin:36px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;padding:0 24px;transition:.3s}
+details[open]{border-color:var(--orange);box-shadow:0 18px 40px -30px rgba(232,135,91,.9)}
+summary{list-style:none;cursor:pointer;padding:19px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--orange);transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 19px;color:var(--mute);font-size:15px}
+
+/* cta */
+.band{background:var(--night) url(img/jiaxiu1.jpg) center 70%/cover;color:#fff;border-radius:36px;padding:64px 48px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,20,17,.94),rgba(8,20,17,.6))}
+.band>*{position:relative}
+.band h2{color:#fff;font-size:44px}
+.band p{opacity:.85}
+.qr{background:rgba(255,255,255,.95);border-radius:26px;padding:20px;text-align:center;color:var(--ink);max-width:230px;justify-self:center;animation:float 6s ease-in-out infinite;--r:2deg}
+.qr .code{width:160px;height:160px;margin:0 auto 12px;border-radius:16px;background:repeating-linear-gradient(0deg,var(--sand) 0 10px,#fff 10px 20px);display:grid;place-items:center;font-size:13px;color:var(--mute);border:1px dashed var(--line)}
+.qr b{font-size:15px}.qr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+
+footer{padding:44px 0 50px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{margin-right:16px}footer a:hover{color:var(--green)}
+
+.reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.reveal.in{opacity:1;transform:none}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(232,135,91,.16),transparent 62%);transform:translate(-50%,-50%);left:-999px;top:0;mix-blend-mode:multiply}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:54px}
+  .stack{height:480px;margin-top:10px}
+  .feed{columns:2}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .price-grid,.steps,.safety{grid-template-columns:1fr}
+  .places{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .pl.big{grid-column:span 2;grid-row:span 1;min-height:230px}
+  .band{grid-template-columns:1fr;padding:44px 26px}
+  nav ul{display:none}
+  .gy .photo{background-attachment:scroll}
+  #glow{display:none}
+}
+@media (max-width:540px){
+  section{padding:66px 0}
+  h2{font-size:30px}
+  .hero{padding:96px 0 90px}
+  .hero h1{font-size:44px;letter-spacing:1px}
+  .hero p.sub{font-size:16px}
+  .stats{gap:22px}.stats b{font-size:30px}
+  .stack{height:430px}
+  .stickwrap{transform:scale(.72);right:-20px;bottom:-10px}
+  .ph{width:170px;height:226px}.row.rev .ph{width:220px;height:160px}
+  .stack .note{width:170px}.stack .n4{width:150px;top:230px}.stack .n3{left:52%;top:150px}
+  .chip.c1{right:-6px;top:20px}.chip.c2{left:0;bottom:20px}
+  .trust{grid-template-columns:1fr}
+  .band h2{font-size:32px}
+  .marq div{font-size:17px}
+  .feed{column-gap:12px}.feed .note{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="brand"><img src="logo.svg" alt="">知遇 <small>ZHIYU · 贵阳</small></a>
+  <ul>
+    <li><a href="#how">怎么玩</a></li><li><a href="#feed">同城局</a></li><li><a href="#guiyang">贵阳地图</a></li>
+    <li><a href="#trust">为什么可信</a></li><li><a href="#price">价格</a></li>
+  </ul>
+  <a href="#join" class="btn">加入首批</a>
+</div></nav>
+
+<header class="hero">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
+  <canvas id="fx"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="tag glass"><i class="dot"></i>贵阳 · 可信同城局 · 首批内测招募中</span>
+      <h1 id="h1"><span>在</span><span>贵</span><span>阳</span><span>，</span><br><span>认</span><span>识</span><span class="grad">真</span><span class="grad">实</span><span>的</span><span>人</span></h1>
+      <p class="sub">只验身份证，不存身份证。和 AI 聊 10 分钟，它帮你找到同频的 6 个人——周末一起吃顿酸汤鱼，爬一次黔灵山。</p>
+      <div class="cta"><a href="#join" class="btn">加入首批内测 →</a><a href="#how" class="btn ghost">看看怎么玩</a></div>
+      <div class="stats">
+        <div><b><span data-count="6">0</span> 人</b><span>一桌刚刚好</span></div>
+        <div><b><span data-count="10">0</span> 分钟</b><span>AI 读懂你</span></div>
+        <div><b><span data-count="100">0</span>%</b><span>实名刷脸真人</span></div>
+      </div>
+    </div>
+    <div class="stack" id="stack">
+      <div class="stickwrap"><svg class="sticker" viewBox="0 0 132 132"><defs><path id="cir" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#cir">REAL PEOPLE · 真人实名 · GUIYANG · 同城局 ·</textPath></text></svg><span class="core">知遇</span></div>
+      <div class="chip c1">🪪 <span><b>已实名</b> · 一人一号</span></div>
+      <div class="chip c2">✨ <span>AI：你们 4 位都爱徒步</span></div>
+      <div class="note n1" data-p="1"></div>
+      <div class="note n2" data-p="2"></div>
+      <div class="note n3" data-p="3"></div>
+      <div class="note n4" data-p="4"></div>
+    </div>
+  </div>
+  <div class="scrollhint"></div>
+</header>
+
+<div class="marq"><div id="marq"></div></div>
+
+<section class="wall" id="wall">
+  <div class="big">REAL PEOPLE · REAL GUIYANG · REAL PEOPLE · REAL GUIYANG ·&nbsp;</div>
+  <div class="head wrap"><span class="tag glass"><i class="dot"></i>周末的贵阳，长这样</span>
+    <h2>把周末过成<span class="grad">值得发小红书</span>的样子</h2>
+    <div class="tags"><span>#贵阳搭子</span><span>#酸汤鱼局</span><span>#黔灵山徒步</span><span>#青云市集</span><span>#下班羽毛球</span><span>#i人友好</span><span>#外地人在贵阳</span></div>
+  </div>
+  <div class="row" id="row1"></div>
+  <div class="row rev" id="row2"></div>
+  <p class="disclaimer" style="color:rgba(255,255,255,.5)">图片由 AI 生成，仅为场景示意，非真实用户</p>
+</section>
+
+<section id="how"><div class="wrap">
+  <span class="tag">三步上手</span>
+  <h2>不用滑卡，<span class="grad">不用尬聊</span></h2>
+  <p class="lead">我们不让你在一堆照片里挑人。AI 先认识你，再帮你找到合适的一桌人。</p>
+  <div class="steps">
+    <div class="step reveal" style="--i:0"><span class="time">3 分钟</span><div class="n grad">01</div><h3>实名刷脸</h3><p>身份证 + 刷脸确认是真人本人。证件信息由认证服务完成核验，知遇不保存你的身份证。</p></div>
+    <div class="step reveal" style="--i:1"><span class="time">10 分钟</span><div class="n grad">02</div><h3>和 AI 聊聊天</h3><p>聊聊你的作息、兴趣和想认识什么样的人。AI 生成你的画像卡，你可以随时修改、删除。</p></div>
+    <div class="step reveal" style="--i:2"><span class="time">每周</span><div class="n grad">03</div><h3>参加周末小局</h3><p>AI 按兴趣、话题和空闲时间组 6 人左右的局。局后互评，互相勾选“想再同局”的人，下次优先排在一起。</p></div>
+  </div>
+</div></section>
+
+<section id="feed" class="feedsec"><div class="wrap">
+  <span class="tag">同城局灵感</span>
+  <h2>总有一桌，是你的<span class="grad">同频</span></h2>
+  <p class="lead">饭局、运动、徒步、闲聊——都在公共场所，费用 AA，现场有局长破冰。</p>
+  <div class="feed" id="feedgrid"></div>
+  <p class="disclaimer">人物图片由 AI 生成，仅为场景示意，非真实用户；标题与互动数为示意内容 · 首场小局后将替换为征得同意的现场实拍</p>
+</div></section>
+
+<section id="guiyang" class="gy">
+  <div class="photo"></div><div class="shade"></div>
+  <div class="wrap">
+    <span class="tag glass">爽爽的贵阳</span>
+    <h2>从甲秀楼到黔灵山，<br>把这座城<span class="grad">逛成自己的</span></h2>
+    <p class="lead">小局只选贵阳人自己也爱去的地方：夜市、山、湖和一锅红酸汤。</p>
+    <div class="places">
+      <div class="pl big reveal"><div class="k">NANMING RIVER</div><h4>甲秀楼 · 南明河夜走</h4><p>饭后沿河散步局，看一眼贵阳最经典的夜色</p></div>
+      <div class="pl pho reveal" style="--i:1;--im:url(img/g1.jpg)"><span class="em">🍲</span><div class="k">SOUR SOUP</div><h4>红酸汤鱼局</h4><p>一锅酸汤，六个人，话题自己就冒出来了</p></div>
+      <div class="pl pho reveal" style="--i:2;--im:url(img/g2.jpg)"><span class="em">⛰️</span><div class="k">QIANLING</div><h4>黔灵山晨间徒步</h4><p>成熟热门路线，顺路看看猴子</p></div>
+      <div class="pl pho reveal" style="--i:3;--im:url(img/g3.jpg)"><span class="em">🌙</span><div class="k">NIGHT MARKET</div><h4>青云市集夜宵局</h4><p>烙锅、丝娃娃、冰浆，边逛边吃</p></div>
+      <div class="pl pho reveal" style="--i:4;--im:url(img/p5.jpg)"><span class="em">🏸</span><div class="k">GUANSHANHU</div><h4>观山湖运动局</h4><p>下班羽毛球、周末环湖骑行</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust"><div class="wrap">
+  <span class="tag">为什么可信</span>
+  <h2>来这里的，<span class="grad">都是真人</span></h2>
+  <p class="lead">我们把门槛设在入口，而不是让你自己去分辨谁是骗子。</p>
+  <div class="trust">
+    <div class="tc reveal" style="--i:0"><div class="ic">🪪</div><h4>一人一证</h4><p>身份证实名 + 刷脸活体，一个身份证只能有一个账号，封号换不了马甲。</p></div>
+    <div class="tc reveal" style="--i:1"><div class="ic">📷</div><h4>照片是本人</h4><p>展示照片和刷脸照比对；AI 生成、盗用的图片直接拒绝，过度修图会打标。</p></div>
+    <div class="tc reveal" style="--i:2"><div class="ic">🚫</div><h4>不许炫富</h4><p>资料里不能出现收入、资产、豪车名表。没有“人设”，就没有诱饵。</p></div>
+    <div class="tc reveal" style="--i:3"><div class="ic">🛡️</div><h4>AI 全程守护</h4><p>识别投资诱导、导流、色情暗语，发现即冻结，7×24 小时不打烊。</p></div>
+    <div class="tc reveal" style="--i:4"><div class="ic">⭐</div><h4>局后互评</h4><p>守不守时、尊不尊重、和资料是否一致，每场都由同桌的人来评。</p></div>
+  </div>
+  <div class="privacy reveal">
+    <div><b>只验身份证，不存身份证</b><p>证件与人脸由认证服务核验，知遇只保存“已通过”结果。真实姓名任何人都看不到，包括同桌的人。</p></div>
+    <a href="#faq" class="btn">了解隐私保护</a>
+  </div>
+</div></section>
+
+<section id="price" class="bg-sand"><div class="wrap">
+  <span class="tag">价格透明</span>
+  <h2>没有会员费，<span class="grad">用多少付多少</span></h2>
+  <p class="lead">先付费是我们挡住骗子和小号的第一道门槛。</p>
+  <div class="price-grid">
+    <div class="pc hl reveal"><h3>首局体验</h3><div class="p"><span class="yen">¥</span>29<small> / 次</small></div><ul><li>实名刷脸核验</li><li>AI 访谈 + 画像卡</li><li>首场小局报名</li><li>审核不通过全额退</li></ul></div>
+    <div class="pc reveal" style="--i:1"><h3>小局报名</h3><div class="p"><span class="yen">¥</span>19<small> / 场</small></div><ul><li>AI 组局，挑选同频的人</li><li>局前破冰话题卡</li><li>局长现场破冰</li><li>餐费、场地费 AA</li></ul></div>
+    <div class="pc reveal" style="--i:2"><h3>AI 小服务</h3><div class="p"><span class="yen">¥</span>1<small> 起</small></div><ul><li>照片与自我介绍优化</li><li>每周 AI 推荐局</li><li>局后 AI 印象总结</li><li>按次使用，不用不花</li></ul></div>
+  </div>
+  <p class="refund">开局 24 小时前取消全额退款 · 平台取消全额退并补偿 · 未消费余额可申请退回</p>
+</div></section>
+
+<section id="safety"><div class="wrap">
+  <span class="tag">安全与边界</span>
+  <h2>线下见面，我们一直在</h2>
+  <div class="safety">
+    <div class="sbox reveal"><h3>🧭 安全保障</h3><ul><li>只在餐厅、球馆、公园等公共场所举行</li><li>新人首局只参加官方局，现场有局长</li><li>到场扫码签到，局前推送安全守则</li><li>小程序一键求助，定位发给紧急联系人</li><li>局后 2 小时匿名反馈，严重问题 5 分钟响应</li></ul></div>
+    <div class="sbox red reveal" style="--i:1"><h3>⛔ 零容忍，永久封禁</h3><ul><li>以性交易、有偿陪伴、包养为目的</li><li>以婚外交往为目的</li><li>诈骗、诱导投资、赌博</li><li>冒用他人身份或照片</li><li>未满 18 岁</li></ul></div>
+  </div>
+</div></section>
+
+<section id="faq" class="bg-sand"><div class="wrap">
+  <div style="text-align:center"><span class="tag">常见问题</span><h2>你可能想问</h2></div>
+  <div class="faq">
+    <details><summary>我的身份证信息安全吗？</summary><p>实名和刷脸由专业的认证服务完成，证件照和人脸图像不会保存在知遇的服务器上。我们只记录“已通过”的结果，以及一串无法还原的加密编码，用来保证一人一号。</p></details>
+    <details><summary>这是交友软件吗？</summary><p>不是。知遇没有一对一私聊，也不提供任何人的联系方式。我们只做一件事：组织靠谱的线下小局，让同频的人在真实场景里自然认识。</p></details>
+    <details><summary>女生参加安全吗？</summary><p>所有人都经过实名刷脸，小局只在公共场所举行，新人首局有局长在场；局后匿名互评，有不当行为的人会被禁止同局或封禁。小程序里有一键求助。</p></details>
+    <details><summary>一个人去会不会很尴尬？</summary><p>每桌都是一个人来的。AI 会按共同话题组局，局前给每个人推送破冰话题卡，局长也会帮忙开场。</p></details>
+    <details><summary>需要填单位和收入吗？</summary><p>不需要，而且不允许填写收入和资产。行业是可选项，只显示到“互联网”“金融”这样的粒度。</p></details>
+    <details><summary>可以退款吗？</summary><p>审核不通过全额退；开局 24 小时前取消全额退；24 小时内取消退 50%，也可以转给候补；平台取消会全额退并补偿。</p></details>
+  </div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <div class="band reveal">
+    <div>
+      <span class="tag glass"><i class="dot"></i>首批内测 · 限 30 席</span>
+      <h2>这个周末，<br>和 5 个<span class="grad">同频的人</span>吃顿饭</h2>
+      <p>首批内测在贵阳开放 30 个席位，首场小局即将开局。</p>
+      <p style="margin-top:16px;font-size:23px;font-family:var(--serif)" id="countdown"></p>
+    </div>
+    <div class="qr"><div class="code">小程序码<br>上线后替换</div><b>微信搜索「知遇」</b><small>或在小红书私信报名首批内测</small></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <div class="brand" style="font-size:18px;margin-bottom:8px;color:var(--ink)"><img src="logo.svg" alt="" style="width:26px;height:26px">知遇</div>
+    运营主体：福州高岭数据科技有限公司 · ICP 备案号：备案中<br>
+    甲秀楼实景：Wikimedia Commons（Renek78、Thehistorianisaac，CC0）· 人物与活动图片由 AI 生成，仅为示意，非真实用户
+  </div>
+  <div style="align-self:flex-end"><a href="#">用户协议</a><a href="#">隐私政策</a><a href="#">知遇币规则</a><a href="#faq">联系客服</a></div>
+</div></footer>
+
+<script>
+/* ---------- 人物插画（时尚无五官风格）；放入 img/p1.jpg … p8.jpg 会自动替换 ---------- */
+const P=[
+ {bg:['#FAD4C0','#F7A8B8'],skin:'#F6D2BC',hair:'#2B211E',style:'long',top:'#FBF7F2',acc:'ear',deco:'sun'},
+ {bg:['#BFD9CF','#5E9483'],skin:'#EBC2A4',hair:'#1F1B1A',style:'short',top:'#16302A',acc:'glass',deco:'hill'},
+ {bg:['#FFE3B8','#F2A074'],skin:'#F8D9C6',hair:'#5A3526',style:'bun',top:'#2F5D50',acc:'ear',deco:'dots'},
+ {bg:['#D9D4F3','#F7C3D0'],skin:'#EEC6AB',hair:'#26201F',style:'bob',top:'#E8875B',acc:'shade',deco:'moon'},
+ {bg:['#CFE4F2','#8FB7CF'],skin:'#E9BE9F',hair:'#2A2320',style:'short',top:'#FBF7F2',acc:'cap',deco:'hill'},
+ {bg:['#F9D7CB','#E8875B'],skin:'#F7D6C2',hair:'#3A2620',style:'long',top:'#16302A',acc:'shade',deco:'sun'},
+ {bg:['#DCE9D5','#9CC0A0'],skin:'#F4CFB8',hair:'#241E1D',style:'bob',top:'#FFF3E6',acc:'ear',deco:'dots'},
+ {bg:['#F3E3F5','#C9A6DB'],skin:'#ECC4A8',hair:'#1E1A19',style:'short',top:'#8E6BB0',acc:'glass',deco:'moon'}
+];
+function portrait(i){const c=P[i%P.length],id='g'+i+Math.random().toString(36).slice(2,6);
+ const back={long:`<path d="M88 172C78 84 222 84 212 172L226 336C202 352 182 344 176 300L124 300C118 344 98 352 74 336Z" fill="${c.hair}"/>`,
+  bob:`<path d="M86 172C76 82 224 82 214 172L218 238C202 250 186 244 180 226L120 226C114 244 98 250 82 238Z" fill="${c.hair}"/>`,
+  bun:`<circle cx="150" cy="88" r="28" fill="${c.hair}"/>`,short:''}[c.style];
+ const front=c.style==='short'?`<path d="M93 162C82 88 216 82 208 160C205 142 194 133 178 135C152 142 118 134 93 162Z" fill="${c.hair}"/>`
+  :`<path d="M94 172C88 94 212 94 206 172C202 144 186 130 152 133C142 152 112 152 94 172Z" fill="${c.hair}"/>`;
+ const acc={ear:`<circle cx="99" cy="186" r="5" fill="#fff" opacity=".95"/><circle cx="201" cy="186" r="5" fill="#fff" opacity=".95"/>`,
+  glass:`<g fill="none" stroke="#2B2B2B" stroke-width="3"><circle cx="129" cy="164" r="15"/><circle cx="171" cy="164" r="15"/><path d="M144 164h12"/></g>`,
+  shade:`<g fill="#1d1d1d"><rect x="110" y="152" width="36" height="22" rx="10"/><rect x="154" y="152" width="36" height="22" rx="10"/><rect x="144" y="160" width="12" height="4"/></g>`,
+  cap:`<path d="M92 142C92 92 208 92 208 142Z" fill="#E8875B"/><path d="M200 138C232 136 244 144 246 152L204 150Z" fill="#D2734A"/>`}[c.acc];
+ const deco={sun:`<circle cx="232" cy="74" r="40" fill="#fff" opacity=".45"/>`,
+  moon:`<path d="M250 50a34 34 0 1 0 14 62a28 28 0 1 1-14-62z" fill="#fff" opacity=".6"/>`,
+  hill:`<path d="M0 330C60 250 110 300 150 270C200 235 250 290 300 250V400H0Z" fill="#fff" opacity=".28"/>`,
+  dots:`<g fill="#fff" opacity=".55"><circle cx="50" cy="70" r="7"/><circle cx="84" cy="44" r="4"/><circle cx="250" cy="96" r="9"/><circle cx="226" cy="52" r="4"/></g>`}[c.deco];
+ return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.bg[0]}"/><stop offset="1" stop-color="${c.bg[1]}"/></linearGradient></defs>
+ <rect width="300" height="400" fill="url(#${id})"/>${deco}${back}
+ <path d="M34 400C34 304 98 268 150 268C202 268 266 304 266 400Z" fill="${c.top}"/>
+ <path d="M128 268L150 306L172 268Z" fill="${c.skin}"/><rect x="132" y="212" width="36" height="62" rx="14" fill="${c.skin}"/>
+ <path d="M132 236C144 250 156 250 168 236V250H132Z" fill="#000" opacity=".08"/>
+ <ellipse cx="150" cy="166" rx="54" ry="63" fill="${c.skin}"/>
+ <ellipse cx="120" cy="190" rx="11" ry="6" fill="#F28B82" opacity=".35"/><ellipse cx="180" cy="190" rx="11" ry="6" fill="#F28B82" opacity=".35"/>
+ <path d="M139 203Q150 211 161 203" stroke="#C4574E" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ ${front}${acc}</svg>`}
+const NOTES=[
+ {t:'在贵阳出差第 3 个月，终于有人一起吃酸汤鱼了🍲',u:'小满',l:'1.2k',b:'饭局'},
+ {t:'周日黔灵山徒步局｜6 个陌生人聊了一路',u:'阿泽',l:'860',b:'徒步局'},
+ {t:'i 人也能去的局：AI 帮我找到了同样社恐的搭子',u:'栗子',l:'2.3k',b:'闲聊局'},
+ {t:'青云市集夜宵局，烙锅配冰浆太绝了',u:'Mia',l:'1.7k',b:'夜宵局'},
+ {t:'下班羽毛球局｜观山湖，打完一起喝杨梅汤',u:'陈一',l:'540',b:'运动局'},
+ {t:'不问单位不看收入，这样认识人真的很轻松',u:'Luna',l:'3.1k',b:'体验'},
+ {t:'新到贵阳一个月，周末终于不用刷手机了',u:'一一',l:'980',b:'饭局'},
+ {t:'聊 AI 聊创业的咖啡局，认识了两个同行',u:'Leo',l:'720',b:'闲聊局'}];
+function noteHTML(i,cls=''){const n=NOTES[i],c=P[i];
+ return `<div class="pic"><span class="badge">${n.b}</span><span class="livetag">LIVE</span>${portrait(i)}<img alt="" data-src="img/p${i+1}.jpg"></div>
+ <div class="cap"><h5>${n.t}</h5><div class="meta"><i><span class="av" style="background:linear-gradient(135deg,${c.bg[0]},${c.bg[1]})"></span>${n.u}</i><i><span class="heart">♥</span>${n.l}</i></div></div>`}
+document.querySelectorAll('#stack .note').forEach(el=>el.innerHTML=noteHTML(+el.dataset.p-1));
+const shapes=['tall','','sq','','','tall','','sq'];
+document.getElementById('feedgrid').innerHTML=NOTES.map((n,i)=>`<div class="note reveal ${shapes[i]}" style="--i:${i%4}">${noteHTML(i)}</div>`).join('');
+document.querySelectorAll('img[data-src]').forEach(im=>{im.onload=()=>im.classList.add('ok');im.onerror=()=>im.remove();im.src=im.dataset.src});
+
+/* ---------- 照片墙 ---------- */
+const W1=[['p1','酸汤鱼局','饭局'],['p2','黔灵山晨走','徒步'],['p4','青云市集','夜宵'],['p3','咖啡闲聊','闲聊'],['p6','南明河散步','夜走'],['p5','下班羽毛球','运动'],['p7','周五小聚','饭局'],['p8','聊 AI 的下午','闲聊']];
+const W2=[['g1','六个人，一锅红酸汤','饭局'],['g2','周日一起上山','徒步'],['g3','夜市逛吃','夜宵'],['jiaxiu1','甲秀楼的夜','贵阳'],['jiaxiu2','南明河','贵阳']];
+const ph=a=>a.map(x=>`<div class="ph"><i>${x[2]}</i><img loading="lazy" src="img/${x[0]}.jpg" alt="" onerror="this.parentNode.remove()"><b>${x[1]}</b></div>`).join('');
+document.getElementById('row1').innerHTML=ph(W1).repeat(2);
+document.getElementById('row2').innerHTML=ph(W2).repeat(4);
+
+/* ---------- 跑马灯 ---------- */
+const words=['甲秀楼','红酸汤鱼','黔灵山','青云市集','丝娃娃','观山湖','肠旺面','花溪夜郎谷','烙锅','南明河','冰浆','爽爽的贵阳'];
+document.getElementById('marq').innerHTML=(words.map(w=>`<span>${w}</span>`).join('')).repeat(2);
+
+/* ---------- 导航、滚动显现、数字滚动 ---------- */
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+document.querySelectorAll('#h1 span').forEach((s,i)=>s.style.animationDelay=(0.15+i*0.07)+'s');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const rv=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in')});
+addEventListener('scroll',rv,{passive:true});addEventListener('load',rv);setInterval(rv,600);
+document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;let n=0;
+ setTimeout(()=>{const id=setInterval(()=>{n++;const k=n/40;el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(n>=40)clearInterval(id)},30)},700)});
+
+/* 兜底：动画被浏览器跳过时也保证标题和数字显示完整 */
+setTimeout(()=>{document.querySelectorAll('#h1 span').forEach(e=>{e.style.animation='none';e.style.opacity=1;e.style.transform='none'});},2600);
+
+/* ---------- 鼠标视差与光晕 ---------- */
+const stack=document.getElementById('stack'),glow=document.getElementById('glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+ const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ stack.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;},{passive:true});
+stack.style.transition='transform .3s ease-out';stack.style.transformStyle='preserve-3d';
+
+/* ---------- 首屏萤火 / 灯火粒子 ---------- */
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');let W,H,ps=[];
+function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}
+rs();addEventListener('resize',rs);
+for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.00035+.0001,p:Math.random()*6.28,c:Math.random()<.6?'255,196,150':'255,240,220'});
+(function draw(t){ctx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+ const x=(p.x+Math.sin(t/2400+p.p)*.012)*W,y=p.y*H,a=.35+.45*Math.sin(t/700+p.p),r=p.r*devicePixelRatio;
+ const g=ctx.createRadialGradient(x,y,0,x,y,r*5);g.addColorStop(0,`rgba(${p.c},${a})`);g.addColorStop(1,`rgba(${p.c},0)`);
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*5,0,6.28);ctx.fill()}requestAnimationFrame(draw)})(0);
+
+/* ---------- 首场局倒计时：上线前在这里改时间 ---------- */
+const FIRST_EVENT=new Date('2026-12-19T18:30:00+08:00');
+function tick(){const d=FIRST_EVENT-new Date(),el=document.getElementById('countdown');
+ if(d<=0){el.textContent='首场小局已开局，下一场报名中';return}
+ el.textContent=`距首场小局还有 ${Math.floor(d/864e5)} 天 ${Math.floor(d%864e5/36e5)} 小时 ${Math.floor(d%36e5/6e4)} 分`}
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
